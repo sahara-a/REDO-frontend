@@ -1,0 +1,50 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar visible on desktop */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+/* Main content fills rest */
+.layout-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-content {
+  flex: 1;
+  padding: 24px;
+  background: #f6f7fb;
+}
+
+/* 📱 Mobile: sidebar hidden by default */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none; /* hidden */
+    width: 100%;  /* if shown */
+  }
+
+  .sidebar.active {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1000;
+    background: #fff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+
+  .layout-content {
+    padding: 16px;
+  }
+}
